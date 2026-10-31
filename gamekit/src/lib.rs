@@ -15,10 +15,6 @@ pub use crossterm::event::{
 /// 初始化终端（Windows 下启用 ANSI 虚拟终端支持；其他平台无操作）。
 /// 在输出任何 ANSI 转义序列之前调用一次。
 pub fn init() {
-    #[cfg(windows)]
-    {
-        let _ = crossterm::ansi_support::enable_ansi_support();
-    }
     let _ = io::stdout().flush();
 }
 
