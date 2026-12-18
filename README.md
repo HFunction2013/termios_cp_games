@@ -1,15 +1,14 @@
-# 四个小游戏：Rust 跨平台版
+# 五个小游戏：Rust 跨平台版
 
 ## 构建
 
 需要 Rust 工具链（rustc 1.70+，使用 stable 即可）：
 
 ```bash
-cd cross_platform_games
 cargo build --release
 ```
 
-产物在 `target/release/` 下：`minesweeper`、`chinese_chess`、`escape_school_81`、`escape_school_cracked`。
+产物在 `target/release/` 下：`minesweeper`、`chinese_chess`、`escape_school_81`、`escape_school_cracked`、`escape_school_94`。
 
 ## 运行
 
@@ -20,10 +19,11 @@ cargo build --release
 ./target/release/chinese_chess
 ./target/release/escape_school_81
 ./target/release/escape_school_cracked
+./target/release/escape_school_94
 ```
 
 - 扫雷、中国象棋默认使用**鼠标交互**（需支持鼠标捕获的终端）；传 `--legacy` 参数可退回原有的「输入坐标」文字交互。
-- 逃离学校两个版本需要 **实时按键（原始模式）**，请在真正的终端（Windows Terminal / macOS 终端 / Linux 终端）中运行，不要通过某些不支持 TTY 的远程工具运行。
+- 逃离学校三个版本需要 **实时按键（原始模式）**，请在真正的终端（Windows Terminal / macOS 终端 / Linux 终端）中运行，不要通过某些不支持 TTY 的远程工具运行。
 - 开始游戏前请将输入法切换到英文。
 
 ---
@@ -76,6 +76,29 @@ cargo build --release
   - 输入 `jmd` → 无敌模式（可穿墙移动、体力不减）
 - 存档/回档在菜单中完成（选「开始游戏」前会询问是否回档）。
 - 胜利判定、生成回放文件与 8.1 相同。
+
+---
+
+## 5. 逃离学校 9.4（escape_school_94）
+
+原版 `original_cpp/逃离学校9.4_原版.cpp`（作者 zengkeman，1448 行，由反编译产物手工重构）。
+
+- **玩法**：深夜从宿舍出发，躲过宿管/老师/保安/校长的追逐，按
+  「宿舍门禁卡 → 体育办公室钥匙 → 图书馆钥匙 → 游泳馆钥匙」收集道具逃出学校。
+- **6 张地图**：宿舍 → 宿舍楼走廊 → 楼梯间 → 大校园 → 图书馆 → 游泳馆。
+- **难度**：主菜单中可按 `2` 修改难度（简单 / 正常 / 困难），不同难度下各地图的 NPC 数量与位置不同。
+- **操作**：
+  - `WSAD` 移动（`W/S` 只能走空地，`A/D` 可上下床）
+  - `1/2/3` 切换走路 / 跑步 / 疾跑（跑步、疾跑消耗体力）
+  - `Q` 存档（当前关等于入口关或正在运动时无法存档；存档名仅支持字母和数字）
+  - `Esc` 退出当前关卡（按失败结算）
+  - 失败/通关后可选择生成「你的游戏过程.cpp」（跨平台 ANSI 版回放）
+- **主菜单**：`1` 开始游戏（有存档时可选择回档）、`2` 修改难度、`3` 退出游戏。
+- **彩蛋**（开场白显示时输入）：
+  - `@zkm` → 开发者模式（开局自带全部钥匙 + 无限体力）
+  - `pl` → 可选 1. 无限体力 / 2. 万能钥匙 / 3. 全都要（什么也得不到）
+- **NPC 追逐**：保安在曼哈顿距离 ≤6 时追 2 步（会消耗玩家体力），老师/宿管在 ≤4 时追 1 步；校长仅在持有「大门钥匙」时追逐（正常游戏无此道具）。
+- **修复的原版重构 bug**：原版读档时先给 `map1/map2` 赋值、随后调用 `ready()` 又把它们重置为 1，且关卡初始化会覆盖存档地图的出生点；本版改为在 `ready()` 之后恢复 `map1/map2`，并在读档时跳过出生点覆盖，使存档能真正回到存档所在关卡与位置。
 
 ---
 

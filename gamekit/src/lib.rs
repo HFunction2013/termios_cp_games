@@ -1,6 +1,6 @@
 //! gamekit —— 跨平台终端游戏基础库
 //!
-//! 用 Rust + crossterm 封装了四个游戏共用的终端能力：
+//! 用 Rust + crossterm 封装了小游戏共用的终端能力：
 //! 清屏、隐藏/显示光标、设置窗口标题、延时、原始模式（实时按键）、
 //! 阻塞式按键读取、文本行读取以及 ANSI 颜色输出。
 //! 全部为跨平台实现（Windows / macOS / Linux）。
@@ -145,6 +145,7 @@ pub struct FrameKeys {
     pub n: bool,
     pub enter: bool,
     pub backspace: bool,
+    pub esc: bool,
 }
 
 impl FrameKeys {
@@ -171,6 +172,7 @@ fn set_flag(k: &mut FrameKeys, code: KeyCode) {
         },
         KeyCode::Enter => k.enter = true,
         KeyCode::Backspace => k.backspace = true,
+        KeyCode::Esc => k.esc = true,
         _ => {}
     }
 }

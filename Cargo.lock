@@ -64,6 +64,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "escape_school_94"
+version = "1.0.0"
+dependencies = [
+ "gamekit",
+]
+
+[[package]]
 name = "escape_school_cracked"
 version = "1.0.0"
 dependencies = [

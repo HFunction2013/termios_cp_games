@@ -6,6 +6,7 @@ members = [
     "chinese_chess",
     "escape_school_81",
     "escape_school_cracked",
+    "escape_school_94",
 ]
 
 [workspace.package]
